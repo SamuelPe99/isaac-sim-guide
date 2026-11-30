@@ -1,4 +1,4 @@
-# Nivel 1 — Instalación de Isaac Sim (full) + Isaac Lab
+# Nivel 1 — Instalación de Isaac Sim (full Version 6.2.0) + Isaac Lab
 
 Esta guía instala, desde cero, Isaac Sim en su modalidad "full" junto con Isaac Lab, usando un entorno virtual gestionado con `uv`. Al terminar tendrás un único entorno en el que conviven Isaac Sim 6.2.0 e Isaac Lab 3.0.0, y sabrás cómo abrir todo desde PowerShell.
 
