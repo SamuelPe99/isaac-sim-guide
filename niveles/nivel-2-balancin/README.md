@@ -4,7 +4,7 @@ Robot de dos ruedas que se mantiene vertical por sí solo (TWIP: *Two-Wheeled In
 
 Este nivel asume que ya completaste el [Nivel 1 — Instalación](../nivel-1-instalacion.md) y tienes el entorno `env_isaaclab` funcionando.
 
-## Hardware simulado (y real, si lo construyes)
+## Hardware simulado 
 
 - 2 motores TT amarillos 1:48, **sin encoder** (no se mide la velocidad de la rueda, se estima)
 - Puente H L298N (PWM + dirección)
