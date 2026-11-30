@@ -5,5 +5,6 @@ Guía práctica, por niveles, de Isaac Sim / Isaac Lab: instalación, uso y proy
 ## Niveles
 
 - [Nivel 1 — Instalación de Isaac Sim (full) + Isaac Lab](niveles/nivel-1-instalacion.md)
+- [Nivel 2 — Ejemplo: balancín autoequilibrado (TWIP)](niveles/nivel-2-balancin/README.md)
 
-Más niveles próximamente (creación de escenas, control de robots, entrenamiento con Isaac Lab).
+Más niveles próximamente (entrenamiento con Isaac Lab, RL).

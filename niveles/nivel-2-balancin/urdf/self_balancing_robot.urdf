@@ -1,0 +1,336 @@
+<?xml version="1.0"?>
+<!-- Self-balancing robot (MakerWorld #2938832, Sasidhar) - Gemelos Digitales, Parcial.
+     Frames: base_link on the wheel axle, X forward, Y left (wheels), Z up. Units: SI. -->
+<robot name="self_balancing_robot">
+
+  <material name="wood"><color rgba="0.86 0.72 0.55 1"/></material>
+  <material name="black"><color rgba="0.08 0.08 0.08 1"/></material>
+  <material name="yellow"><color rgba="1.0 0.80 0.05 1"/></material>
+  <material name="silver"><color rgba="0.75 0.75 0.78 1"/></material>
+  <material name="red_pcb"><color rgba="0.75 0.08 0.08 1"/></material>
+  <material name="blue_pcb"><color rgba="0.10 0.25 0.70 1"/></material>
+  <material name="dark_pcb"><color rgba="0.12 0.12 0.15 1"/></material>
+  <material name="white"><color rgba="0.95 0.95 0.95 1"/></material>
+
+  <link name="base_footprint"/>
+
+  <joint name="base_footprint_joint" type="fixed">
+    <parent link="base_footprint"/>
+    <child link="base_link"/>
+    <origin xyz="0 0 0.0325" rpy="0 0 0"/>
+  </joint>
+
+  <link name="base_link">
+    <visual name="base_plate_visual">
+      <origin xyz="-0 0 0.0585" rpy="0 0 1.5708"/>
+      <geometry><mesh filename="meshes/base.stl" scale="0.001 0.001 0.001"/></geometry>
+      <material name="wood"/>
+    </visual>
+    <collision name="base_plate_collision">
+      <origin xyz="-0 0 0.0585" rpy="0 0 1.5708"/>
+      <geometry><mesh filename="meshes/base.stl" scale="0.001 0.001 0.001"/></geometry>
+    </collision>
+    <visual name="standoff_0_visual">
+      <origin xyz="-0.028 0.063 0.0735" rpy="0 0 0"/>
+      <geometry><cylinder radius="0.0028" length="0.03"/></geometry>
+      <material name="black"/>
+    </visual>
+    <visual name="standoff_1_visual">
+      <origin xyz="-0.028 0.063 0.1075" rpy="0 0 0"/>
+      <geometry><cylinder radius="0.0028" length="0.03"/></geometry>
+      <material name="black"/>
+    </visual>
+    <visual name="standoff_2_visual">
+      <origin xyz="0.028 0.063 0.0735" rpy="0 0 0"/>
+      <geometry><cylinder radius="0.0028" length="0.03"/></geometry>
+      <material name="black"/>
+    </visual>
+    <visual name="standoff_3_visual">
+      <origin xyz="0.028 0.063 0.1075" rpy="0 0 0"/>
+      <geometry><cylinder radius="0.0028" length="0.03"/></geometry>
+      <material name="black"/>
+    </visual>
+    <visual name="standoff_4_visual">
+      <origin xyz="-0.028 -0.063 0.0735" rpy="0 0 0"/>
+      <geometry><cylinder radius="0.0028" length="0.03"/></geometry>
+      <material name="black"/>
+    </visual>
+    <visual name="standoff_5_visual">
+      <origin xyz="-0.028 -0.063 0.1075" rpy="0 0 0"/>
+      <geometry><cylinder radius="0.0028" length="0.03"/></geometry>
+      <material name="black"/>
+    </visual>
+    <visual name="standoff_6_visual">
+      <origin xyz="0.028 -0.063 0.0735" rpy="0 0 0"/>
+      <geometry><cylinder radius="0.0028" length="0.03"/></geometry>
+      <material name="black"/>
+    </visual>
+    <visual name="standoff_7_visual">
+      <origin xyz="0.028 -0.063 0.1075" rpy="0 0 0"/>
+      <geometry><cylinder radius="0.0028" length="0.03"/></geometry>
+      <material name="black"/>
+    </visual>
+    <inertial>
+      <origin xyz="7.83035e-12 8.472e-05 0.0673217" rpy="0 0 0"/>
+      <mass value="0.05874"/>
+      <inertia ixx="2.2460e-04" ixy="-3.1962e-14" ixz="1.8246e-14" iyy="6.7130e-05" iyz="1.2344e-07" izz="2.2350e-04"/>
+    </inertial>
+  </link>
+
+  <link name="middle_plate_link">
+    <visual name="middle_plate_visual">
+      <origin xyz="0 0 -0.032" rpy="0 0 1.5708"/>
+      <geometry><mesh filename="meshes/middle_plate.stl" scale="0.001 0.001 0.001"/></geometry>
+      <material name="wood"/>
+    </visual>
+    <collision name="middle_plate_collision">
+      <origin xyz="0 0 -0.032" rpy="0 0 1.5708"/>
+      <geometry><mesh filename="meshes/middle_plate.stl" scale="0.001 0.001 0.001"/></geometry>
+    </collision>
+    <inertial>
+      <origin xyz="2.66491e-19 -1.23485e-17 -1.45717e-16" rpy="0 0 0"/>
+      <mass value="0.02504"/>
+      <inertia ixx="4.8069e-05" ixy="9.7056e-21" ixz="2.1352e-22" iyy="1.3661e-05" iyz="1.0247e-21" izz="6.1662e-05"/>
+    </inertial>
+  </link>
+
+  <joint name="middle_plate_joint" type="fixed">
+    <parent link="base_link"/>
+    <child link="middle_plate_link"/>
+    <origin xyz="-0 0 0.0905" rpy="0 0 0"/>
+  </joint>
+
+  <link name="top_plate_link">
+    <visual name="top_plate_visual">
+      <origin xyz="0 0 -0.066" rpy="0 0 1.5708"/>
+      <geometry><mesh filename="meshes/top_plate.stl" scale="0.001 0.001 0.001"/></geometry>
+      <material name="wood"/>
+    </visual>
+    <collision name="top_plate_collision">
+      <origin xyz="0 0 -0.066" rpy="0 0 1.5708"/>
+      <geometry><mesh filename="meshes/top_plate.stl" scale="0.001 0.001 0.001"/></geometry>
+    </collision>
+    <inertial>
+      <origin xyz="-4.66964e-18 -3.09826e-17 2.22045e-16" rpy="0 0 0"/>
+      <mass value="0.02504"/>
+      <inertia ixx="4.8069e-05" ixy="1.4922e-20" ixz="-1.1114e-20" iyy="1.3661e-05" iyz="-1.4319e-20" izz="6.1662e-05"/>
+    </inertial>
+  </link>
+
+  <joint name="top_plate_joint" type="fixed">
+    <parent link="base_link"/>
+    <child link="top_plate_link"/>
+    <origin xyz="-0 0 0.1245" rpy="0 0 0"/>
+  </joint>
+
+  <link name="motor_driver_link">
+    <visual name="l298n_pcb_visual">
+      <origin xyz="0 0 0.0008" rpy="0 0 0"/>
+      <geometry><box size="0.043 0.043 0.0016"/></geometry>
+      <material name="red_pcb"/>
+    </visual>
+    <visual name="l298n_heatsink_visual">
+      <origin xyz="0.008 0 0.0141" rpy="0 0 0"/>
+      <geometry><box size="0.023 0.015 0.025"/></geometry>
+      <material name="black"/>
+    </visual>
+    <visual name="l298n_terminals_visual">
+      <origin xyz="-0.016 0 0.0066" rpy="0 0 0"/>
+      <geometry><box size="0.008 0.03 0.01"/></geometry>
+      <material name="blue_pcb"/>
+    </visual>
+    <inertial>
+      <origin xyz="0 0 0.008" rpy="0 0 0"/>
+      <mass value="0.03000"/>
+      <inertia ixx="5.6225e-06" ixy="0.0000e+00" ixz="0.0000e+00" iyy="5.6225e-06" iyz="0.0000e+00" izz="9.2450e-06"/>
+    </inertial>
+  </link>
+
+  <joint name="motor_driver_joint" type="fixed">
+    <parent link="base_link"/>
+    <child link="motor_driver_link"/>
+    <origin xyz="-0 0 0.0585" rpy="0 0 0"/>
+  </joint>
+
+  <link name="controller_link">
+    <visual name="nano_shield_visual">
+      <origin xyz="0 0 0.0008" rpy="0 0 0"/>
+      <geometry><box size="0.055 0.05 0.0016"/></geometry>
+      <material name="dark_pcb"/>
+    </visual>
+    <visual name="arduino_nano_visual">
+      <origin xyz="0 0 0.0056" rpy="0 0 0"/>
+      <geometry><box size="0.043 0.018 0.008"/></geometry>
+      <material name="blue_pcb"/>
+    </visual>
+    <inertial>
+      <origin xyz="0 0 0.003" rpy="0 0 0"/>
+      <mass value="0.02500"/>
+      <inertia ixx="5.4167e-06" ixy="0.0000e+00" ixz="0.0000e+00" iyy="6.5104e-06" iyz="0.0000e+00" izz="1.1510e-05"/>
+    </inertial>
+  </link>
+
+  <joint name="controller_joint" type="fixed">
+    <parent link="base_link"/>
+    <child link="controller_link"/>
+    <origin xyz="0.012 0 0.0925" rpy="0 0 0"/>
+  </joint>
+
+  <link name="imu_link">
+    <visual name="mpu6050_visual">
+      <origin xyz="0 0 0.0008" rpy="0 0 0"/>
+      <geometry><box size="0.021 0.016 0.0016"/></geometry>
+      <material name="blue_pcb"/>
+    </visual>
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <mass value="0.00200"/>
+      <inertia ixx="4.3333e-08" ixy="0.0000e+00" ixz="0.0000e+00" iyy="7.4167e-08" iyz="0.0000e+00" izz="1.1617e-07"/>
+    </inertial>
+  </link>
+
+  <joint name="imu_joint" type="fixed">
+    <parent link="base_link"/>
+    <child link="imu_link"/>
+    <origin xyz="-0.026 0 0.0925" rpy="0 0 0"/>
+  </joint>
+
+  <link name="left_motor_link">
+    <visual name="gearbox_visual">
+      <origin xyz="0 0.0094 0.0075" rpy="0 0 0"/>
+      <geometry><box size="0.0225 0.0188 0.037"/></geometry>
+      <material name="yellow"/>
+    </visual>
+    <collision name="gearbox_collision">
+      <origin xyz="0 0.0094 0.0075" rpy="0 0 0"/>
+      <geometry><box size="0.0225 0.0188 0.037"/></geometry>
+    </collision>
+    <visual name="motor_can_visual">
+      <origin xyz="0 0.0094 0.0385" rpy="0 0 0"/>
+      <geometry><cylinder radius="0.009" length="0.025"/></geometry>
+      <material name="silver"/>
+    </visual>
+    <visual name="motor_cap_visual">
+      <origin xyz="0 0.0094 0.0525" rpy="0 0 0"/>
+      <geometry><cylinder radius="0.0085" length="0.003"/></geometry>
+      <material name="white"/>
+    </visual>
+    <visual name="shaft_visual">
+      <origin xyz="0 0.0248 0" rpy="1.5708 0 0"/>
+      <geometry><cylinder radius="0.0027" length="0.016"/></geometry>
+      <material name="white"/>
+    </visual>
+    <inertial>
+      <origin xyz="0 0.0094 0.015" rpy="0 0 0"/>
+      <mass value="0.03000"/>
+      <inertia ixx="9.8836e-06" ixy="0.0000e+00" ixz="0.0000e+00" iyy="1.0266e-05" iyz="0.0000e+00" izz="2.1492e-06"/>
+    </inertial>
+  </link>
+
+  <joint name="left_motor_joint" type="fixed">
+    <parent link="base_link"/>
+    <child link="left_motor_link"/>
+    <origin xyz="0 0.075 0" rpy="0 0 0"/>
+  </joint>
+
+  <link name="left_wheel_link">
+    <visual name="tire_visual">
+      <origin xyz="0 0 0" rpy="1.5708 0 0"/>
+      <geometry><cylinder radius="0.0325" length="0.026"/></geometry>
+      <material name="black"/>
+    </visual>
+    <visual name="hub_visual">
+      <origin xyz="0 0 0" rpy="1.5708 0 0"/>
+      <geometry><cylinder radius="0.021" length="0.0265"/></geometry>
+      <material name="yellow"/>
+    </visual>
+    <collision name="wheel_collision">
+      <origin xyz="0 0 0" rpy="1.5708 0 0"/>
+      <geometry><cylinder radius="0.0325" length="0.026"/></geometry>
+    </collision>
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <mass value="0.03500"/>
+      <inertia ixx="1.1214e-05" ixy="0.0000e+00" ixz="0.0000e+00" iyy="1.8484e-05" iyz="0.0000e+00" izz="1.1214e-05"/>
+    </inertial>
+  </link>
+
+  <joint name="left_wheel_joint" type="continuous">
+    <parent link="base_link"/>
+    <child link="left_wheel_link"/>
+    <origin xyz="0 0.1083 0" rpy="0 0 0"/>
+    <axis xyz="0 1 0"/>
+    <limit effort="0.4" velocity="20"/>
+    <dynamics damping="0.001" friction="0.001"/>
+  </joint>
+
+  <link name="right_motor_link">
+    <visual name="gearbox_visual">
+      <origin xyz="0 -0.0094 0.0075" rpy="0 0 0"/>
+      <geometry><box size="0.0225 0.0188 0.037"/></geometry>
+      <material name="yellow"/>
+    </visual>
+    <collision name="gearbox_collision">
+      <origin xyz="0 -0.0094 0.0075" rpy="0 0 0"/>
+      <geometry><box size="0.0225 0.0188 0.037"/></geometry>
+    </collision>
+    <visual name="motor_can_visual">
+      <origin xyz="0 -0.0094 0.0385" rpy="0 0 0"/>
+      <geometry><cylinder radius="0.009" length="0.025"/></geometry>
+      <material name="silver"/>
+    </visual>
+    <visual name="motor_cap_visual">
+      <origin xyz="0 -0.0094 0.0525" rpy="0 0 0"/>
+      <geometry><cylinder radius="0.0085" length="0.003"/></geometry>
+      <material name="white"/>
+    </visual>
+    <visual name="shaft_visual">
+      <origin xyz="0 -0.0248 0" rpy="1.5708 0 0"/>
+      <geometry><cylinder radius="0.0027" length="0.016"/></geometry>
+      <material name="white"/>
+    </visual>
+    <inertial>
+      <origin xyz="0 -0.0094 0.015" rpy="0 0 0"/>
+      <mass value="0.03000"/>
+      <inertia ixx="9.8836e-06" ixy="0.0000e+00" ixz="0.0000e+00" iyy="1.0266e-05" iyz="0.0000e+00" izz="2.1492e-06"/>
+    </inertial>
+  </link>
+
+  <joint name="right_motor_joint" type="fixed">
+    <parent link="base_link"/>
+    <child link="right_motor_link"/>
+    <origin xyz="0 -0.075 0" rpy="0 0 0"/>
+  </joint>
+
+  <link name="right_wheel_link">
+    <visual name="tire_visual">
+      <origin xyz="0 0 0" rpy="1.5708 0 0"/>
+      <geometry><cylinder radius="0.0325" length="0.026"/></geometry>
+      <material name="black"/>
+    </visual>
+    <visual name="hub_visual">
+      <origin xyz="0 0 0" rpy="1.5708 0 0"/>
+      <geometry><cylinder radius="0.021" length="0.0265"/></geometry>
+      <material name="yellow"/>
+    </visual>
+    <collision name="wheel_collision">
+      <origin xyz="0 0 0" rpy="1.5708 0 0"/>
+      <geometry><cylinder radius="0.0325" length="0.026"/></geometry>
+    </collision>
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <mass value="0.03500"/>
+      <inertia ixx="1.1214e-05" ixy="0.0000e+00" ixz="0.0000e+00" iyy="1.8484e-05" iyz="0.0000e+00" izz="1.1214e-05"/>
+    </inertial>
+  </link>
+
+  <joint name="right_wheel_joint" type="continuous">
+    <parent link="base_link"/>
+    <child link="right_wheel_link"/>
+    <origin xyz="0 -0.1083 0" rpy="0 0 0"/>
+    <axis xyz="0 1 0"/>
+    <limit effort="0.4" velocity="20"/>
+    <dynamics damping="0.001" friction="0.001"/>
+  </joint>
+
+</robot>
